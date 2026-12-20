@@ -54,6 +54,14 @@ As notícias sob demanda funcionam com `/noticias <tema>`. Para atualizações p
 - `yt-dlp` e FFmpeg fazem a conversão local; conteúdos privados, protegidos ou indisponíveis podem falhar. Use apenas conteúdo cujo download você esteja autorizado a realizar.
 - O servidor precisa estar acessível via HTTPS público para receber webhooks da Meta. Nunca exponha o arquivo `.env`.
 
+## Testes
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+A suíte não importa configurações nem segredos: confere a allowlist de domínios HTTPS dos downloads (links inválidos são recusados antes de qualquer processo externo), o webhook fechado sem `META_APP_SECRET` e com HMAC em tempo constante, deduplicação de mensagens, SQL parametrizado e a figurinha funcional de 512×512 em WebP abaixo do teto de 100 KB. CI: o workflow ainda precisa ser adicionado manualmente pela interface do GitHub.
+
 ## Organização
 
 `app.py` verifica e roteia webhooks; `meta.py` envia/recebe mídias; `services.py` implementa buscas, figurinhas e conversões; `store.py` persiste inscrições e IDs; `news_dispatch.py` envia notícias por modelos aprovados.
